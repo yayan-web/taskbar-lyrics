@@ -1,64 +1,67 @@
-# 隐私说明 · Lyrii 任务栏歌词 Demo
+# Privacy Notice · Lyrii Taskbar Lyrics Demo
 
-**适用范围：** `v0.12.0-demo.1`（Windows x64 Demo）  
-**生效日期：** 2026-12-19
+**Applies to:** `v0.13.0-demo.1` (Windows x64 Demo)  
+**Effective:** 2026-12-19
 
-这是一份面向 Demo 的透明说明，不是法律意见。Lyrii 任务栏歌词是本地桌面工具：不需要注册账号，没有内置遥测、广告 SDK 或自动更新服务。
+**English** · [简体中文](PRIVACY.zh-CN.md)
 
-## 1. 在本机处理的数据
+This is a plain-language explanation for a Demo, not legal advice. Lyrii Taskbar Lyrics is a local desktop tool: it needs no account and contains no telemetry, advertising SDKs, or auto-update service.
 
-| 数据 | 用途 | 是否离开本机 |
+## 1. Data handled on your device
+
+| Data | Purpose | Does it leave your device? |
 |---|---|---|
-| Windows 当前播放会话的信息，如歌名、歌手、专辑、时长、播放状态和进度 | 判断是否正在播放、显示歌词、决定自动对齐时机 | 仅用于在线搜索时发送查询所需字段，见下文 |
-| WASAPI loopback 采集的系统输出音频 | 在本机计算频谱，或为当前歌词估计时间偏移 | 否；不写入音频文件、不上传，也不申请麦克风 |
-| CPU、内存、GPU、显存读数 | 在任务栏显示所选硬件指标 | 否 |
-| 字体、颜色、间距、开关、每首歌的歌词时间偏移 | 保持你的外观与同步选择 | 否 |
-| 歌词搜索结果与手动导入的 LRC | 缓存歌词、离线回看、避免重复请求 | 缓存仅保存在本机 |
+| Current Windows media-session information such as title, artist, album, duration, playback state, and position | Decide whether music is playing, display lyrics, and time auto-alignment | Only the fields needed for an online lyric query are sent, as described below |
+| System output audio captured through WASAPI loopback | Render the spectrum locally or estimate a timing offset for the current lyrics | No. It is not written to an audio file, uploaded, or obtained through a microphone request |
+| CPU, memory, GPU, and VRAM readings | Show the hardware metrics you selected | No |
+| Font, colour, spacing, switches, interface language, and per-track lyric offsets | Preserve your appearance and synchronisation choices | No |
+| Lyric search results and manually imported LRC files | Cache lyrics, support revisiting them, and avoid duplicate requests | Stored only on this computer |
 
-程序不需要登录任何音乐平台，也不读取你的平台密码。硬件监控默认关闭；频谱与自动对齐只有在相应功能开启、歌词可见且正在播放时才可能启动音频采集。
+The app does not log in to any music platform and does not read your platform passwords. Hardware monitoring is off by default. The spectrum and local audio alignment run only when enabled, lyrics are visible, and playback is active as appropriate.
 
-## 2. 联网请求
+## 2. Network requests
 
-**只有歌词搜索/获取功能需要联网。** 当没有可用的本地歌词时，程序会把当前曲目信息用于在多个歌词平台中搜索更匹配的版本。当前版本的代码将来源限定为：
+**Only lyric search and retrieval require the internet.** When no usable local lyric is available, the app uses the current track information to search several lyric providers for a better match. This version limits actual requests to:
 
-- 网易云音乐
-- QQ 音乐
-- 酷狗音乐
+- NetEase Cloud Music
+- QQ Music
+- Kugou Music
 - LRCLIB
 
-请求可能包含歌曲**标题、歌手、专辑、时长、搜索关键词**，以及平台返回的候选项标识（用于获取该候选的歌词）；上游请求可能带有平台所需的标准请求头。第三方服务器也会像其他 HTTPS/HTTP 请求一样看到你的 IP 地址、连接时间及常规请求元数据。这属于互联网服务的基本工作方式。
+Requests can include the song **title, artist, album, duration, search terms**, and a candidate identifier returned by the provider so that its lyric can be fetched. Upstream requests can include standard headers needed by the provider. As with any HTTPS/HTTP request, the third-party server can also observe your IP address, connection time, and ordinary request metadata.
 
-本版本没有包含面向 Spotify、Apple Music、汽水音乐、Musixmatch 或 AMLL TTML DB 的有效搜索源；随依赖库存在但本版本未选用的模块不等于应用实际发出的请求。将来版本若更改来源，会同步更新本说明。
+This version contains no active search source for Spotify, Apple Music, Qishui Music, Musixmatch, or the AMLL TTML DB. A module may exist in a dependency without being selected by this app; that does not mean the app sends requests to it. If sources change in a later version, this notice will be updated.
 
-第三方平台独立控制其服务与日志，其处理行为受各自条款和隐私政策约束，不受 Lyrii 控制。程序不保证任何平台始终可访问，也不代表相关平台对第三方客户端的认可。
+Third-party platforms independently control their services and logs under their own terms and privacy policies. Lyrii does not control them, cannot guarantee access, and does not imply any platform endorses this third-party client.
 
-## 3. 本地保存位置
+## 3. Local storage
 
-Windows 下数据位于：
+On Windows, app data is stored in:
 
 `%APPDATA%\taskbar-lyrics`
 
-其中可能包括配置、歌词缓存、手动导入歌词的副本、每首歌的偏移记录及必要的内部状态文件。这些是本机文件，应用不会把它们上传到开发者服务器。
+It can contain preferences (including the selected interface language), lyric caches, copies of manually imported lyrics, per-track offsets, and necessary internal state. These are local files; the app does not upload them to a developer-operated server.
 
-要清理本地数据：先从托盘菜单退出程序，再删除上述目录（以及你选择的 exe）。如果只想停止联网，可在断网时使用，或在设置中只选择你信任的歌词来源并在需要时导入本地 LRC；没有本地歌词且不能联网时，程序只能显示可用的歌曲信息，无法凭空获取歌词。
+To remove local data, first exit the app from its tray menu, then delete that directory (and the executable you chose). If you want no network traffic, disconnect the device from the internet while using the app, or keep a local LRC at hand; without a local lyric and without internet access, the app can display only the track information that is available.
 
-## 4. 收集、共享与追踪
+## 4. Collection, sharing, and tracking
 
-依据当前版本的源码检查：
+Based on inspection of this version's source:
 
-- Lyrii 没有自建账号系统、统计后台、行为分析、崩溃上传或广告组件。
-- 没有自动更新检查；版本升级需要你主动下载新包。
-- 不读取其他应用的个人文件；歌词搜索只处理当前播放元数据和你的显式导入操作。
-- 除完成歌词搜索而向上述第三方发送必要查询外，应用不向开发者或广告商出售、共享你的曲目信息、音频或硬件读数。
+- Lyrii has no first-party account system, analytics backend, behavioural profiling, crash upload, or advertising component.
+- There is no automatic update check. Upgrading is a manual download that you choose.
+- The app does not read personal files belonging to other applications. Lyric lookup handles the current track metadata and your explicit import operations.
+- Apart from the necessary queries sent to the lyric providers above, the app does not sell or share your track information, audio, or hardware readings with the developer or advertisers.
+- The interface-language choice is stored locally in your configuration; changing it does not contact a translation service.
 
-如果未来版本引入遥测、错误上报或新的联网组件，应在发布说明中明确说明并更新本文件。
+If a later version adds telemetry, error reporting, or another networked component, the release notes should say so and this document should be updated.
 
-## 5. 安全与链接
+## 5. Security and links
 
-Demo 下载依赖 GitHub Releases；第三方歌词接口由对应平台提供。请保护好 GitHub 账号，只从官方 Release 下载，并核对公布的 SHA-256。查看第三方网站时会受其隐私政策约束。
+Demo downloads are distributed through GitHub Releases. Lyric endpoints are operated by their respective third parties. Protect your GitHub account, download only from the official Release, and verify the published SHA-256 hash. Visiting a third-party website is governed by that site's privacy policy.
 
-## 6. 问题与变更
+## 6. Questions and changes
 
-对本说明有疑问，或希望确认某项数据流，请通过 [GitHub Issues](https://github.com/yayan-web/taskbar-lyrics/issues) 联系；请勿在公开 Issue 中贴出个人 Token、Cookie 或私密文件。
+For questions about this notice or a particular data flow, contact the project through [GitHub Issues](https://github.com/yayan-web/taskbar-lyrics/issues). Do not post personal tokens, cookies, or private files in a public issue.
 
-本说明随版本更新。Demo 阶段的内部配置或缓存格式可能调整，但任何实质性的数据用途变化都应在本文件与 Release 说明中披露。
+This notice is updated with releases. Internal configuration and cache formats may change during the Demo period, but material changes to how data is used should be disclosed here and in the release notes.

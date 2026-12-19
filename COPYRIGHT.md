@@ -1,18 +1,20 @@
-# 版权与发布范围
+# Copyright and release scope
 
 Copyright © 2026 Lyrii. All rights reserved.
 
-本仓库是 Lyrii 任务栏歌词的 **Demo 产品发布页**。当前只公开编译后的 Windows x64 体验包及其使用文档，**没有公开源代码，也没有授予开源许可证**。
+**English** · [简体中文](COPYRIGHT.zh-CN.md)
 
-仓库公开可见不等于可以据此重新发布、冒充原创、移除署名或作为自己的产品分发。除 GitHub 服务条款明确允许的行为及适用法律赋予的权利外，未授予额外许可；如需源代码或商业授权，请通过 Issues 联系作者。
+This repository is a **Demo product release page** for Lyrii Taskbar Lyrics. Only the compiled Windows x64 preview and its user documentation are published here. **The source code is not public and no open-source licence is granted.**
 
-## 不属于 Lyrii 自有内容的部分
+A public repository is not permission to republish the product, claim it as your own work, remove attribution, or distribute it as your own product. Apart from uses expressly permitted by GitHub's Terms of Service and rights granted by applicable law, no additional licence is provided. For source-code access or commercial licensing, contact the author through Issues.
 
-- 随程序链接或使用的第三方开源组件归其原作者所有，适用其各自许可证；见随包的 `THIRD_PARTY_NOTICES.md` 与 `THIRD_PARTY_LICENSES.txt`。
-- Windows、Windows 11 及任务栏是 Microsoft 的商标/产品；其他播放器、音乐平台和商标归各自权利人所有。
-- 截图中显示的歌词片段来自正在播放的第三方作品，仅作为实际界面演示的一部分，不表示对其主张任何权利。
-- 应用内搜索到的歌词来自第三方平台，用户应遵守来源平台与著作权人的要求。
+## Material not owned by Lyrii
 
-## Demo 的承诺边界
+- Third-party open-source components linked into or used by the program belong to their respective authors and remain under their own licences. See the bundled `THIRD_PARTY_NOTICES.md` and `THIRD_PARTY_LICENSES.txt`.
+- Windows, Windows 11, and the taskbar are Microsoft trademarks/products. Other players, music platforms, and marks belong to their respective owners.
+- Lyric fragments shown in screenshots come from third-party works being played and appear only as part of a factual interface demonstration; no rights in those works are claimed.
+- Lyrics found through the app come from third-party providers. Users should respect the requirements of those providers and the works' rights holders.
 
-Demo 按“现状”提供，不附带可用性、准确性或适用于特定目的的保证；自动对齐结果可能有误差，在线来源可能变化，使用前请自行核对。正式开源或商业许可（如有）会另行发布，不改变第三方组件原有的许可。
+## Demo warranty boundary
+
+The Demo is provided “as is”, without warranties of availability, accuracy, or fitness for a particular purpose. Automatic alignment can be approximate and online sources can change; verify results before relying on them. Any future open-source or commercial licence will be published separately and does not change the existing licences of third-party components.

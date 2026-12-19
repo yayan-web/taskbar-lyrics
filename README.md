@@ -1,79 +1,104 @@
-# Lyrii · 任务栏歌词
+# Lyrii · Taskbar Lyrics
 
-**把正在播放的歌词、频谱和硬件状态，自然放进 Windows 任务栏。**
+### Small on purpose. Synced lyrics for your Windows 11 taskbar — without the weight.
+
+**English** · [简体中文](README.zh-CN.md)
 
 > [!IMPORTANT]
-> 当前是 **Demo / 非稳定预发布版**：`v0.12.0-demo.1`。它适合想尝鲜和反馈问题的 Windows 11 用户，不是安装器或长期支持版本。源码暂未公开，本项目目前仅发布体验用二进制包。
+> This is a **Demo prerelease**, version `v0.13.0-demo.1`, for Windows 11 x64. It is an early binary-only preview, not an installer or a long-term-supported release. Source code is not public at this time.
 
-![Lyrii 任务栏歌词实机演示](demo-banner.png)
+![Lyrii in English: Small on purpose. 7.3 MB single native executable](demo-banner.png)
 
-<sub>实机运行画面，仅裁切并放大了任务栏中的产品区域；没有保留托盘、时钟或其他应用信息。</sub>
+<sub>Actual pixels from the running English-UI app. The screenshot is cropped to the product area and enlarged; no tray icons, clock, or other apps are included. Song lyrics and their language come from the playing track.</sub>
 
-## 下载
+## Lightweight by design
 
-前往 **[GitHub Releases · v0.12.0-demo.1](https://github.com/yayan-web/taskbar-lyrics/releases/tag/v0.12.0-demo.1)**，下载：
+No dashboard. No account wall. No kitchen-sink interface. Lyrii is a focused Win32 app written in Rust: a lyric line, an optional spark of motion, and the few system readings you actually ask for.
 
-`Lyrii-taskbar-lyrics-v0.12.0-demo.1-win64.zip`
+| Footprint | What that means |
+|---:|---|
+| **~7.3 MB** | One native portable executable — `7,324,672` bytes on disk in this demo |
+| **No Electron** | No bundled browser engine, Node.js, or Python runtime |
+| **No clutter** | Lyrics are the core feature. Spectrum and hardware readouts are opt-in and off by default |
+| **No bloatware behavior** | No installer, background service, auto-updater, ads, account login, or telemetry |
 
-压缩包 SHA-256 会同时列在 Release 说明与 `SHA256SUMS.txt` 中。下载后可自行核对：
+The interface is intentionally limited to what belongs in a taskbar: a clearly readable lyric viewport, compact placement, and settings that stay out of the way until you need them.
+
+## What's new in v0.13.0
+
+- **Switchable interface language** — choose **English** or **简体中文** under **Settings → Language**. The setting is saved, and the tray menu, settings window, tooltips, and hardware labels follow it.
+- **English launch** — this release adds an English-first repository page and bilingual downloads. Lyrics themselves are not machine-translated: they come from the playing track and its lyric source.
+- **Same lightweight core** — the native single-exe design remains intact. Localization adds interface strings, not another runtime or another download.
+
+## Download
+
+Get the latest preview from **[GitHub Releases · v0.13.0-demo.1](https://github.com/yayan-web/taskbar-lyrics/releases/tag/v0.13.0-demo.1)**:
+
+`Lyrii-taskbar-lyrics-v0.13.0-demo.1-win64.zip`
+
+The release notes list the ZIP's SHA-256, and the same checksum is published as a separate `.sha256` file. Verify your download in PowerShell:
 
 ```powershell
-Get-FileHash .\Lyrii-taskbar-lyrics-v0.12.0-demo.1-win64.zip -Algorithm SHA256
+Get-FileHash .\Lyrii-taskbar-lyrics-v0.13.0-demo.1-win64.zip -Algorithm SHA256
 ```
 
-## 快速开始
-
-1. 在 **Windows 11 x64** 上解压整个 ZIP，不要只从压缩包预览窗口运行。
-2. 双击 `Lyrii-taskbar-lyrics-v0.12.0-demo.1-win64.exe`。
-3. 用支持系统媒体控制（SMTC）的播放器播放一首歌，例如网易云音乐、QQ 音乐、Spotify、Apple Music 或浏览器里的音乐标签页。
-4. 歌词会出现在任务栏上；频谱与硬件监控可在托盘图标或设置中按需开启。首次联网搜索/校准可能需要一点时间。
-
-暂无安装器。要退出，请使用托盘图标菜单里的“退出”；要清理，退出程序后删除 exe 与 `%APPDATA%\taskbar-lyrics` 即可。
-
 > [!NOTE]
-> 这是未签名的 Demo，exe 没有数字证书和文件版本信息。Windows 可能显示“未知发布者”或 SmartScreen 提示，这是已知限制。请只从本仓库 Release 下载并核对 SHA-256；**不要为了运行它而关闭系统的安全防护**。如果所在环境禁止运行未签名程序，请等待之后的签名版本。
+> This unsigned Demo executable has no digital certificate or file-version metadata yet. Windows may call the publisher “Unknown” or show a SmartScreen warning. Download only from this repository's Releases and verify the checksum. **Do not disable Windows security features to run it.** If your environment blocks unsigned programs, please wait for a signed build.
 
-## 这个 Demo 能做什么
+## Quick start
 
-- **同步逐行歌词**：读取当前系统播放会话，从网易云音乐、QQ 音乐、酷狗、LRCLIB 并发搜索并缓存歌词；支持手动提前 / 延后和自动音频对齐。
-- **长歌词滚动**：保持字号和歌词列预算；放得下的句子仍按左右 / 居中锚点排版，放不下的句子从起点停留后单向滚动，到句尾停住。
-- **任务栏频谱**：与自动对齐共享同一路 WASAPI loopback，在歌词旁显示 16 根对称细线声波；不需要麦克风权限。
-- **硬件读数**：可选显示 CPU、GPU、内存、显存占用，最多两列两层；没有相应数据时显示 `--`。
-- **外观选项**：字号、加粗、斜体、独立文字阴影开关、自动 / 指定歌词颜色、字体、窗口透明度、歌词开关，以及符合当前任务栏明暗的墨色。
-- **安静时的行为**：播放停止或关闭歌词后不保留旧歌词；频谱与硬件读数有各自的开关。
+1. On **Windows 11 x64**, extract the whole ZIP and run the EXE from the extracted folder. Do not launch it straight from the archive preview.
+2. Start playing a track in an app that supports Windows media controls (SMTC) — for example NetEase Cloud Music, QQ Music, Spotify, Apple Music, or a music tab in your browser.
+3. The lyric line appears in your taskbar. Open the tray menu or **Settings** to enable the optional spectrum or hardware monitor, or to change the interface language.
+4. Need a quieter taskbar? Turn **Show lyrics** off in Settings; the lyric stays hidden when playback stops. Spectrum and hardware readouts each have their own switch.
 
-更细的 0.12.0 实现与验收记录属于开发资料，不随公开 Demo 源码发布。
+There is no installer. To quit, choose **Exit** from the tray menu. To remove local data, exit first, then delete the EXE and `%APPDATA%\taskbar-lyrics` (back up any lyric offsets you want to keep first).
 
-## 当前已知限制
+## What the Demo can do
 
-- **验证范围有限**：0.12.0 在一台 Windows 11 x64 机器、1.5× DPI、顶部任务栏上完成实机验收；其他任务栏方位、DPI、多显示器、GPU 和系统版本尚未逐一验证。遇到问题请附系统版本、DPI、任务栏位置和播放器信息反馈。
-- **未签名、无安装器、无自动更新**：以单个便携 exe 交付。
-- **在线歌词不是百分百命中**：第三方平台接口、风控和曲库会变化；冷门歌、现场版、纯音乐或版权限制歌曲可能找不到合适歌词，繁中、日文、罗马音等格式也未必能完整保留。
-- **自动对齐需要可用歌词和可采集的系统音频**：前奏、静音或音频设备不支持 loopback 时可能无效；结果只作为歌词时间偏移建议，不会改写播放器或歌词源。
-- **GPU / 显存依赖 Windows 性能计数器和显卡驱动**：读数可能显示 `--`，不代表整机性能或游戏帧率。
-- **Demo 不保证配置格式长期兼容**：后续预发布版可能调整行为或内部格式。
+- **Synced line-by-line lyrics** — reads the current Windows media session, searches NetEase Cloud Music, QQ Music, Kugou, and LRCLIB, and caches results. Manual timing adjustment and local audio auto-alignment are available.
+- **Readable lyrics, even when they are long** — the lyric column keeps its budget. Lines that fit keep their left/right/center anchor; overflow lines pause at the start, scroll in one direction without shrinking the font, and settle at the end. **Show lyrics** can be switched off independently.
+- **Optional spectrum** — shares the local WASAPI loopback path used for alignment and draws 16 slender, mirrored bars beside the lyrics. No microphone access is requested.
+- **Optional hardware readouts** — CPU, GPU, RAM, and VRAM usage in up to two compact columns. Unavailable metrics display `--`.
+- **Focused appearance controls** — font size, bold, italic, an independent **text shadow** switch (on by default), automatic or fixed lyric colour, transparency, and window placement. Ink adapts to the taskbar's light/dark surface.
+- **Quiet when idle** — no stale lyric stays behind after playback stops, and hiding lyrics or disabling the optional modules stops their work.
 
-## 隐私与网络
+## Interface languages
 
-详细说明见 **[隐私说明](PRIVACY.md)**。简要版：
+- **English** and **简体中文** are included and can be switched at **Settings → Language**.
+- The setting applies to application-controlled text, including tray actions, settings labels, tooltips, and CPU/GPU/RAM/VRAM labels.
+- Song titles, artist names, and lyrics stay in the language provided by the player or lyric source. This Demo does not translate songs, and it does not currently include other interface languages.
 
-- 频谱和自动对齐在**本机**分析系统正在播放的音频，不上传录音，不请求麦克风。
-- 联网用于**搜索歌词**。默认会向网易云音乐、QQ 音乐、酷狗、LRCLIB 的相关接口发送歌曲标题、歌手、专辑、时长等查询信息；第三方服务器也会看到常规网络请求信息（如 IP 地址）。程序不需要账号或 Token。
-- 当前版本未包含遥测、广告、自动更新或账号登录；配置、歌词缓存与每首歌的偏移保存在 `%APPDATA%\taskbar-lyrics`。可随时退出并删除该目录。
-- 歌词内容及平台商标归各自权利人所有；歌词搜索能力依赖第三方接口，可能随时变化。
+## Known limitations
 
-## 版权与组件
+- **Limited hardware validation** — the 0.13.0 release was exercised on one Windows 11 x64 machine at 1.5× display scaling with a top taskbar. Other taskbar positions, scaling levels, multi-monitor layouts, GPUs, and system versions may expose issues. When reporting a problem, include your Windows version, scaling, taskbar position, and player.
+- **Unsigned portable preview** — no installer, no auto-update, no digital signature, and no long-term config-format guarantee during the Demo period.
+- **Online lyrics are best-effort** — third-party catalogues and access rules change. Obscure, live, instrumental, or region-restricted tracks may lack a suitable match; translation or romanisation formats may not be preserved.
+- **Auto-alignment needs lyrics and capturable audio** — intros, silence, or devices without loopback support can prevent a useful result. It only suggests a timing offset; it never edits your player or lyric source.
+- **GPU/VRAM depends on Windows performance counters and drivers** — readings may show `--`; they are not a benchmark or a frame-rate measurement.
 
-本仓库目前是 **Demo 发布页**：Lyrii 自有代码与文档未授予开源许可，源码未随包提供。详见 [版权说明](COPYRIGHT.md)。
+## Privacy and network
 
-程序使用 Rust 开源组件，包括 `windows`、`lyrics-helper` / `lyrics-search`、`tokio`、`rustfft` 等。完整清单与许可证原文见 [第三方组件声明](THIRD_PARTY_NOTICES.md) 和压缩包中的 `THIRD_PARTY_LICENSES.txt`；各组件仍归其原作者所有。
+Read the full **[Privacy Notice](PRIVACY.md)** (also available in **[简体中文](PRIVACY.zh-CN.md)**).
 
-## 反馈
+- Spectrum and auto-alignment analyse **your own playback audio locally**. No recording is uploaded and no microphone is requested.
+- The app goes online **to search for lyrics**. It sends track title, artist, album, duration, and related query terms to the relevant NetEase Cloud Music, QQ Music, Kugou, or LRCLIB endpoints. Like any HTTPS service, those third parties can also see your IP address and ordinary connection metadata. No account or token is needed.
+- There is **no telemetry, advertising, auto-update, or account login** in this version. Settings, lyric cache, and per-track offsets live in `%APPDATA%\taskbar-lyrics`. Exit the app and delete that folder whenever you like.
+- Lyric text and platform marks belong to their respective rights holders. Third-party lyric services can change or become unavailable.
 
-欢迎通过 **[GitHub Issues](https://github.com/yayan-web/taskbar-lyrics/issues)** 报告问题。为了更快定位，请附上：
+## Copyright and components
 
-- Windows 版本、屏幕缩放比例、任务栏位置（上 / 下 / 左 / 右）及是否多显示器；
-- 播放器名称与歌曲类型（在线 / 本地、原唱 / 现场等）；
-- 问题复现步骤、期望结果与实际结果；如方便，请提供**只包含产品区域**或已遮挡隐私的截图。
+This repository is a **binary Demo release page**. Lyrii's own code and documentation are not licensed as open source, and source is not included in the download. See **[Copyright](COPYRIGHT.md)** (also **[简体中文](COPYRIGHT.zh-CN.md)**).
 
-请不要在公开 Issue 中粘贴个人路径、账号、未公开的歌词文件或其他隐私信息。
+The app uses Rust open-source components including `windows`, `lyrics-helper` / `lyrics-search`, `tokio`, and `rustfft`. See **[Third-party notices](THIRD_PARTY_NOTICES.md)** and the bundled `THIRD_PARTY_LICENSES.txt` for attributions and full licence texts. Each component remains the property of its respective authors.
+
+## Feedback
+
+Please report reproducible issues through **[GitHub Issues](https://github.com/yayan-web/taskbar-lyrics/issues)**. It helps to include:
+
+- Windows version, display scaling, taskbar position (top / bottom / left / right), and whether you use multiple monitors;
+- player name and track type (streamed / local, original / live, instrumental);
+- steps to reproduce, expected result, and actual result;
+- if possible, a screenshot containing **only the product area**, or one with personal information masked.
+
+Please do not paste private paths, account details, cookies, tokens, or unreleased lyric files into a public issue.
