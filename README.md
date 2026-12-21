@@ -5,7 +5,7 @@
 **English** · [简体中文](README.zh-CN.md)
 
 > [!IMPORTANT]
-> The current public release is **v0.17.2**, for Windows 11 x64. It is a small, unsigned, portable binary preview: the source code is not public. The earlier `v0.13.0-demo.1` prerelease remains available for reference.
+> The current public release is **v0.18.0**, for Windows 11 x64. It is a small, unsigned, portable binary preview: the source code is not public. The earlier `v0.13.0-demo.1` prerelease remains available for reference.
 
 ![Lyrii's light settings window in English](demo-settings.png)
 
@@ -17,38 +17,35 @@ No dashboard. No account wall. No kitchen-sink interface. Lyrii is a focused Win
 
 | Footprint | What that means |
 |---:|---|
-| **~7.3 MB** | One native portable executable — `7,344,128` bytes on disk in v0.17.2 |
+| **~7.3 MB** | One native portable executable — `7,351,296` bytes on disk in v0.18.0 |
 | **No Electron** | No bundled browser engine, Node.js, or Python runtime |
 | **No clutter** | Lyrics are the core feature. Spectrum and hardware readouts are opt-in and off by default |
 | **No bloatware behavior** | No installer, background service, auto-updater, ads, account login, or telemetry |
 
 The interface is intentionally limited to what belongs in a taskbar: a clearly readable lyric viewport, compact placement, and settings that stay out of the way until you need them.
 
-## What's new in v0.17.2
+## What's new in v0.18.0
 
-This update keeps lyrics aligned with QQ Music when Lyrii is in the background, chooses the right media session more reliably, and makes the optional spectrum recover from interrupted audio capture.
+This update hardens **automatic lyric timing alignment** so a high-looking score is not enough on its own to save a wrong offset. It is a conservative reliability change, not a new alignment engine and not a claim that every song will now align correctly.
 
-- **QQ Music background sync (0.17.2)** — QQ Music can report *Playing* through Windows media controls while leaving its media timeline at zero. Lyrii now uses QQ Music's own displayed playback time as a bounded correction reference only when that happens and only while playing. The normal monotonic clock still advances between readings; Lyrii corrects it only when the drift is significant, rather than resetting every second. Real background playback was checked against the player, with lyrics following the track while the settings window was closed.
-- **QQ Music takes priority when playing (0.17.2)** — when another app, such as a browser with audio, is the current Windows media session, Lyrii checks for an explicitly playing QQ Music session and uses it. When QQ Music pauses or closes, selection falls back to Windows' current session. This applies only to QQ Music sessions exposed through Windows media controls.
-- **Spectrum recovery (0.17.2)** — a single interrupted WASAPI capture or a stalled audio feed no longer leaves the optional spectrum permanently empty. Lyrii rebuilds the shared audio stream for active listeners, restarts an exited visualizer with a bounded delay, and replaces a subscription if no audio packets arrive for four seconds. This is defensive hardening: the intermittent original trigger was not independently reproduced during testing.
-- **Still included from v0.17** — clean shutdown when a media session ends, the lighter four-page settings window, five right-side spectrum styles, automatic interface language, a discreet Support link, and the tray-menu hardening for cloud Windows.
-- **Playback sessions end cleanly** — when the media session disappears, Lyrii now clears the old track and also stops its playback clock and lyric-scrolling timer. The watchdog remembers that a session existed even when it had no title, resets its deduplication state for a new session, and uses bounded waits for Windows media-property reads. Say goodbye to a stale title or placeholder rolling on after the music has gone.
-- **Lighter settings** — the four-page settings window now uses a calm light-grey surface, white cards, fine separators, compact custom switches, and one restrained blue accent. It stays a native Win32 app; there is no new UI framework or runtime.
-- **Spectrum, refreshed** — the spectrum is always beside the lyrics on the right. Choose from five compact styles: fine line wave (default), capsule bars, pulse dots, segmented steps, or diamond pulse.
-- **Automatic interface language** — choose **Auto (follow Windows)** or pin **English** / **简体中文**. Auto uses Simplified Chinese on Simplified Chinese Windows and English for every other interface language. Existing settings migrate to schema version 3; a prior language choice different from the system default is preserved.
-- **Support, without a sales pitch** — a small neutral-grey **Support** text entry sits discreetly in the settings footer. It has no accent colour or underline at rest and opens `https://gengleida.cn/support/` in your default browser only when you click it. It never opens automatically.
-- **More polished quiet states** — a long no-lyrics placeholder (track and artist, for example) now bounces inside its viewport while a song is playing; real synced lyrics still scroll once and settle at the end. Pausing, stopping, hiding lyrics, or ending the session clears it.
+- **Real peaks, not just score spikes (0.18.0)** — candidates must be genuine local peaks with a valley separating an independent rival. Lyrii checks both significance-score and raw-average-score margins, instead of treating any two peaks less than 500 ms apart as the same beat.
+- **Locally significant lyric onsets (0.18.0)** — each voting lyric position needs a clear nearby onset peak relative to its own local background. Tiny bumps in noise can no longer vote or pull the final offset, even when they happen to sit under a strong overall peak.
+- **Stricter independent support (0.18.0)** — at least five valid anchors, at least 70% significant inliers with residuals within ±45 ms, and a residual median within 40 ms are required. The refined offset is the median of significant inlier peaks.
+- **The averaged offset is checked again (0.18.0)** — two independently captured windows still have to agree within 120 ms, but their averaged offset is now tested against both original envelopes before it can be saved. If the average falls between conflicting peaks, the result is rejected. Collection also stops at its overall time budget instead of overrunning it.
+- **Automatic alignment stays conservative (0.18.0)** — weak or ambiguous evidence means no automatic offset is saved; you can still adjust timing manually. There are no new buttons, settings, dependencies, permissions, or background services.
+
+Still included from **v0.17.2**: QQ Music playback-time correction while Lyrii is in the background, priority for an actively playing QQ Music session, spectrum subscription recovery, clean session-end handling, the lighter four-page settings window, five right-side spectrum styles, automatic interface language, a discreet Support link, and the cloud-Windows tray-menu hardening.
 
 ## Download
 
-Get **v0.17.2** from **[GitHub Releases](https://github.com/yayan-web/taskbar-lyrics/releases/tag/v0.17.2)**:
+Get **v0.18.0** from **[GitHub Releases](https://github.com/yayan-web/taskbar-lyrics/releases/tag/v0.18.0)**:
 
-`Lyrii-taskbar-lyrics-v0.17.2-win64.zip`
+`Lyrii-taskbar-lyrics-v0.18.0-win64.zip`
 
 The release notes list the ZIP's SHA-256, and the same checksum is published as a separate `.sha256` file. Verify your download in PowerShell:
 
 ```powershell
-Get-FileHash .\Lyrii-taskbar-lyrics-v0.17.2-win64.zip -Algorithm SHA256
+Get-FileHash .\Lyrii-taskbar-lyrics-v0.18.0-win64.zip -Algorithm SHA256
 ```
 
 > [!NOTE]
@@ -80,7 +77,7 @@ There is no installer. To quit, choose **Exit** from the tray menu. To remove lo
 
 ## Known limitations
 
-- **Limited hardware validation** — v0.17.2 was exercised on one Windows 11 x64 host at 1.5× display scaling with a top taskbar, including real QQ Music playback in the background with a second browser media session present. The tray-menu hotfix still needs a physical right-click retest on the affected cloud desktop. Other taskbar positions, scaling levels, multi-monitor layouts, GPUs, themes, and players may expose issues. When reporting a problem, include your Windows version, scaling, taskbar position, theme, and player.
+- **Limited hardware validation** — v0.18.0 was built and smoke-tested on one Windows 11 x64 host at 1.5× display scaling with a top taskbar; the new alignment guards are covered by synthetic regression tests, not a large human-labelled recording corpus. Its stricter rules may reject weak, densely percussive, live, or noisy material instead of saving an offset. Earlier releases were exercised with real QQ Music background playback and a second browser media session. The tray-menu hotfix still needs a physical right-click retest on the affected cloud desktop. Other taskbar positions, scaling levels, multi-monitor layouts, GPUs, themes, and players may expose issues. When reporting a problem, include your Windows version, scaling, taskbar position, theme, and player.
 - **Unsigned portable preview** — no installer, no auto-update, no digital signature, and no long-term config-format guarantee. The app is a binary preview; source code and an open-source licence are not provided.
 - **Online lyrics are best-effort** — third-party catalogues and access rules change. Obscure, live, instrumental, or region-restricted tracks may lack a suitable match; translation or romanisation formats may not be preserved.
 - **Auto-alignment needs lyrics and capturable audio** — intros, silence, or devices without loopback support can prevent a useful result. It only suggests a timing offset; it never edits your player or lyric source.
